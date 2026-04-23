@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuliaSoft - Aplikasi Kasir & Toko Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0f6e56;
+    --primary-light: #1D9E75;
+    --primary-pale: #E1F5EE;
+    --accent: #EF9F27;
+    --accent-dark: #BA7517;
+    --dark: #1a1a2e;
+    --dark2: #16213e;
+    --text: #2C2C2A;
+    --text2: #5F5E5A;
+    --border: #D3D1C7;
+    --white: #ffffff;
+    --surface: #f8fdf9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--primary);
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--primary-light) !important; color: white !important; }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(135deg, #0f6e56 0%, #1D9E75 50%, #085041 100%);
+    color: white;
+    padding: 100px 2rem 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -60px;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    color: #FAC775;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--dark);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.6);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: white;
+  }
+
+  /* ========== STATS ========== */
+  .stats {
+    background: var(--dark);
+    padding: 40px 2rem;
+  }
+
+  .stats-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 24px 16px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #5DCAA5;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ========== SECTION ========== */
+  section {
+    padding: 80px 2rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--primary-pale);
+    color: var(--primary);
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    color: var(--text2);
+    font-size: 1rem;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  /* ========== FITUR ROLE ========== */
+  .roles-section {
+    background: var(--surface);
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .role-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .role-card:hover {
+    box-shadow: 0 12px 40px rgba(15,110,86,0.12);
+    transform: translateY(-4px);
+  }
+
+  .role-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .icon-kasir { background: #E1F5EE; }
+  .icon-pemilik { background: #FAEEDA; }
+  .icon-admin { background: #E6F1FB; }
+
+  .role-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .role-desc {
+    font-size: 0.88rem;
+    color: var(--text2);
+  }
+
+  .role-features {
+    padding: 20px 28px 28px;
+    list-style: none;
+  }
+
+  .role-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text);
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .role-features li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-pale);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ========== PRODUK ========== */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-card:hover { box-shadow: 0 8px 30px rgba(15,110,86,0.1); }
+
+  .product-cat {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-pale);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+  }
+
+  .product-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .product-desc {
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .product-price {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  .product-price span {
+    font-size: 0.8rem;
+    color: var(--text2);
+    font-weight: 400;
+  }
+
+  .btn-order {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-order:hover { background: var(--primary-light); }
+
+  /* ========== METODE BAYAR ========== */
+  .payment-section {
+    background: var(--dark);
+    color: white;
+  }
+
+  .payment-section .section-title { color: white; }
+  .payment-section .section-desc { color: rgba(255,255,255,0.6); }
+  .payment-section .section-tag {
+    background: rgba(255,255,255,0.1);
+    color: #5DCAA5;
+  }
+
+  .payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .payment-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .payment-card:hover { background: rgba(255,255,255,0.1); }
+
+  .payment-icon {
+    font-size: 2.2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .payment-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .payment-note {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ========== LAPORAN ========== */
+  .reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .report-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: all 0.2s;
+  }
+
+  .report-card:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 20px rgba(15,110,86,0.08);
+  }
+
+  .report-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 52px;
+    text-align: center;
+  }
+
+  .report-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .report-desc {
+    font-size: 0.84rem;
+    color: var(--text2);
+  }
+
+  /* ========== CTA ========== */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary), #0A5242);
+    color: white;
+    text-align: center;
+    padding: 80px 2rem;
+  }
+
+  .cta-section h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    margin-bottom: 36px;
+  }
+
+  .cta-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 16px 36px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-wa:hover {
+    background: #1db954;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(37,211,102,0.4);
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--dark2);
+    color: rgba(255,255,255,0.6);
+    padding: 40px 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+
+  footer a {
+    color: #5DCAA5;
+    text-decoration: none;
+  }
+
+  .footer-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 60px 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="https://www.auliasoft.com" class="nav-logo">
+    <div class="logo-icon">AS</div>
+    AuliaSoft
+  </a>
+  <ul class="nav-links">
+    <li><a href="#fitur">Fitur</a></li>
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#laporan">Laporan</a></li>
+    <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-badge">&#10003; Aplikasi Kasir & Manajemen Toko</div>
+  <h1>Kelola Toko Lebih Mudah<br>dengan <span>AuliaSoft</span></h1>
+  <p>Solusi digital lengkap untuk kasir, pemilik toko, dan admin. Transaksi penjualan, pembelian, laporan, dan manajemen data — semua dalam satu sistem.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/6281241945881" class="btn-primary">Pesan Sekarang</a>
+    <a href="https://www.auliasoft.com" class="btn-outline">Lihat Demo &#8599;</a>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Pengguna Aktif</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">11</div>
+      <div class="stat-label">Kategori Produk</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Role Pengguna</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Dukungan WhatsApp</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FITUR BERDASARKAN ROLE ===== -->
+<section class="roles-section" id="fitur">
+  <div class="container">
+    <div class="section-tag">Fitur Sistem</div>
+    <h2 class="section-title">Dirancang untuk Setiap Peran</h2>
+    <p class="section-desc">Sistem kami mendukung tiga jenis pengguna dengan hak akses berbeda — kasir, pemilik toko, dan admin — sesuai kebutuhan bisnis Anda.</p>
+
+    <div class="roles-grid">
+
+      <!-- KASIR -->
+      <div class="role-card">
+        <div class="role-header">
+          <div class="role-icon icon-kasir">🧾</div>
+          <div class="role-name">Kasir</div>
+          <div class="role-desc">Petugas yang menangani transaksi harian di toko</div>
+        </div>
+        <ul class="role-features">
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Login & Logout sistem
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Transaksi Pembelian — catat pembelian dari supplier
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Transaksi Penjualan — layani pelanggan dengan cepat
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Melihat Data Produk — cek stok & harga real-time
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Metode Pembayaran Cash & Transfer Bank
+          </li>
+        </ul>
+      </div>
+
+      <!-- PEMILIK TOKO -->
+      <div class="role-card">
+        <div class="role-header">
+          <div class="role-icon icon-pemilik">🏪</div>
+          <div class="role-name">Pemilik Toko</div>
+          <div class="role-desc">Memantau seluruh operasional & laporan bisnis</div>
+        </div>
+        <ul class="role-features">
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Data Supplier — kelola rekanan bisnis
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Data Produk — tambah, edit, hapus produk
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Manajemen Pembayaran
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Laporan Transaksi Penjualan — analisis omzet
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Laporan Transaksi Pembelian — pantau pengeluaran
+          </li>
+        </ul>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="role-card">
+        <div class="role-header">
+          <div class="role-icon icon-admin">⚙️</div>
+          <div class="role-name">Admin</div>
+          <div class="role-desc">Mengelola sistem, pengguna, dan seluruh konfigurasi</div>
+        </div>
+        <ul class="role-features">
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Pengguna — atur akses kasir & pemilik
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Akses semua fitur Pemilik Toko
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Manajemen Pembayaran (Cash & Transfer)
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Mengelola Data Supplier & Produk
+          </li>
+          <li>
+            <span class="check-icon">&#10003;</span>
+            Laporan lengkap penjualan & pembelian
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUK UNGGULAN ===== -->
+<section id="produk">
+  <div class="container">
+    <div class="section-tag">Produk Unggulan</div>
+    <h2 class="section-title">Solusi Aplikasi untuk Bisnis Anda</h2>
+    <p class="section-desc">Pilih aplikasi yang sesuai dengan jenis usaha Anda — dari toko warung hingga koperasi dan BUMDes.</p>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-cat">TOKO / WARUNG</div>
+        <div class="product-title">Aplikasi Kasir Toko & Warung</div>
+        <div class="product-desc">Sistem POS lengkap untuk toko retail. Kelola stok, transaksi penjualan & pembelian, laporan harian, dan dua metode pembayaran.</div>
+        <div class="product-price">Rp 1.500.000 <span>/ lisensi</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Aplikasi%20Kasir%20Toko" class="btn-order">Pesan via WhatsApp</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-cat">KOPERASI</div>
+        <div class="product-title">Aplikasi Koperasi KSP</div>
+        <div class="product-desc">Ekosistem digital berbasis hybrid untuk efisiensi operasional koperasi simpan pinjam. Lengkap dengan 4 aplikasi terintegrasi.</div>
+        <div class="product-price">Rp 1.500.000 <span>/ lisensi</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Aplikasi%20Koperasi%20KSP" class="btn-order">Pesan via WhatsApp</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-cat">BUMDES</div>
+        <div class="product-title">Aplikasi BUMDes Digital</div>
+        <div class="product-desc">Solusi manajemen keuangan dan operasional BUMDes yang transparan, akuntabel, dan mudah digunakan oleh pengurus desa.</div>
+        <div class="product-price">Hubungi Kami <span>untuk harga</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Aplikasi%20BUMDes" class="btn-order">Tanya Harga</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-cat">MINI BANK</div>
+        <div class="product-title">Aplikasi Mini Bank / LKM</div>
+        <div class="product-desc">Sistem manajemen lembaga keuangan mikro dengan fitur simpan pinjam, angsuran, dan laporan keuangan lengkap.</div>
+        <div class="product-price">Hubungi Kami <span>untuk harga</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Aplikasi%20Mini%20Bank" class="btn-order">Tanya Harga</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-cat">LAZIS</div>
+        <div class="product-title">Aplikasi Pengelola LAZIS</div>
+        <div class="product-desc">Sistem pengelolaan zakat, infak, dan sedekah yang transparan dan akuntabel untuk lembaga amil zakat.</div>
+        <div class="product-price">Hubungi Kami <span>untuk harga</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Aplikasi%20LAZIS" class="btn-order">Tanya Harga</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-cat">JASA WEB</div>
+        <div class="product-title">Jasa Pembuatan Website</div>
+        <div class="product-desc">Jasa pembuatan website profesional untuk bisnis, toko online, profil perusahaan, dan kebutuhan digital lainnya.</div>
+        <div class="product-price">Custom <span>sesuai kebutuhan</span></div>
+        <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20tertarik%20dengan%20Jasa%20Pembuatan%20Website" class="btn-order">Konsultasi Gratis</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== METODE PEMBAYARAN ===== -->
+<section class="payment-section">
+  <div class="container">
+    <div class="section-tag">Metode Pembayaran</div>
+    <h2 class="section-title">Dua Metode Pembayaran Tersedia</h2>
+    <p class="section-desc">Sistem mendukung pembayaran tunai dan transfer bank — fleksibel sesuai kebutuhan transaksi toko Anda.</p>
+
+    <div class="payment-grid">
+      <div class="payment-card">
+        <span class="payment-icon">💵</span>
+        <div class="payment-name">Pembayaran Cash</div>
+        <div class="payment-note">Terima pembayaran tunai langsung di kasir dengan pencatatan otomatis dan kembalian yang akurat</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-icon">🏦</span>
+        <div class="payment-name">Transfer Bank</div>
+        <div class="payment-note">Dukung transaksi non-tunai via transfer antar bank dengan konfirmasi dan pencatatan digital</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-icon">📊</span>
+        <div class="payment-name">Rekap Otomatis</div>
+        <div class="payment-note">Setiap transaksi dari kedua metode terekap otomatis dalam laporan harian dan bulanan</div>
+      </div>
+      <div class="payment-card">
+        <span class="payment-icon">🔐</span>
+        <div class="payment-name">Keamanan Data</div>
+        <div class="payment-note">Data transaksi tersimpan aman dengan backup dan dapat diakses sesuai level akses pengguna</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAPORAN ===== -->
+<section id="laporan" style="background: #f8fdf9;">
+  <div class="container">
+    <div class="section-tag">Laporan & Analitik</div>
+    <h2 class="section-title">Pantau Bisnis dengan Laporan Lengkap</h2>
+    <p class="section-desc">Pemilik toko dan admin dapat memantau seluruh aktivitas bisnis melalui laporan yang detail dan mudah dipahami.</p>
+
+    <div class="reports-grid">
+      <div class="report-card">
+        <div class="report-num">01</div>
+        <div>
+          <div class="report-title">Laporan Transaksi Penjualan</div>
+          <div class="report-desc">Rekap lengkap penjualan harian, mingguan, dan bulanan. Ketahui produk terlaris dan total omzet secara akurat.</div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-num">02</div>
+        <div>
+          <div class="report-title">Laporan Transaksi Pembelian</div>
+          <div class="report-desc">Pantau seluruh pembelian dari supplier. Kontrol pengeluaran dan kelola stok dengan lebih efisien.</div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-num">03</div>
+        <div>
+          <div class="report-title">Data Produk & Stok</div>
+          <div class="report-desc">Monitor stok barang secara real-time. Dapatkan notifikasi saat stok menipis agar tidak kehabisan barang.</div>
+        </div>
+      </div>
+      <div class="report-card">
+        <div class="report-num">04</div>
+        <div>
+          <div class="report-title">Manajemen Supplier</div>
+          <div class="report-desc">Kelola data rekanan bisnis, riwayat pembelian per supplier, dan jadwal pengadaan barang dengan mudah.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="kontak">
+  <div class="container">
+    <h2>Siap Digitalkan Bisnis Anda?</h2>
+    <p>Hubungi tim AuliaSoft sekarang dan dapatkan konsultasi gratis untuk kebutuhan aplikasi toko Anda.</p>
+    <a href="https://wa.me/6281241945881?text=Halo%20AuliaSoft,%20saya%20ingin%20konsultasi%20aplikasi%20kasir%20toko" class="cta-wa">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+    <p style="margin-top: 20px; font-size: 0.85rem; opacity: 0.6;">+62 812-4194-5881 &nbsp;|&nbsp; <a href="https://www.auliasoft.com" style="color: #9FE1CB;">www.auliasoft.com</a></p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">AuliaSoft</div>
+  <p>Jalankan Bisnis Tanpa Ribet dengan AuliaSoft Digital</p>
+  <p style="margin-top: 12px;">
+    <a href="https://www.auliasoft.com/tentang-kami">Tentang Kami</a> &nbsp;&bull;&nbsp;
+    <a href="https://www.auliasoft.com/berita">Berita</a> &nbsp;&bull;&nbsp;
+    <a href="https://www.auliasoft.com/testimoni">Testimoni</a> &nbsp;&bull;&nbsp;
+    <a href="https://www.auliasoft.com/kontak">Kontak</a>
+  </p>
+  <p style="margin-top: 16px; font-size: 0.78rem; opacity: 0.4;">&copy; 2026 AuliaSoft. Hak cipta dilindungi.</p>
+</footer>
+
+</body>
+</html>
